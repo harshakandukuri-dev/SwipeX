@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: swipex-backend
+    runtime: docker
+    rootDir: swipex-backend
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://YOUR-APP.vercel.app
+      - key: CORS_ORIGIN_REGEX
+        value: https://swipex.*\.vercel\.app
